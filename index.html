@@ -176,12 +176,11 @@ footer{padding:12px 0 40px}
 .credit{margin-top:16px;font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.4em;color:var(--gold3)}
 .brand{display:block;margin-top:4px;font-family:'Cinzel',serif;font-weight:700;font-size:1.5rem;letter-spacing:.32em;padding-left:.32em}
 
-/* music button + hidden song player */
+/* music button */
 .music{position:fixed;right:30px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:75;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
  background:radial-gradient(circle at 35% 30%,#d0507f,#8e1f4e);color:#f6d98e;font-size:19px;box-shadow:0 0 0 2px #e8c36a,0 6px 14px rgba(110,20,56,.35)}
 .music.on{animation:spin 6s linear infinite}
 body.locked .music{display:none}
-#song{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
 
 /* ===== COVER : couple picture + stylish A&S + Wedding Invitation + wax seal ===== */
 body.locked{overflow:hidden;height:100svh}
@@ -307,12 +306,7 @@ body.locked .bar,body.locked .side{opacity:0}
 </header>
 
 <button class="music" id="music" aria-label="Music on / off">♫</button>
-<!-- wedding song : plays wedding.mp3, or wedding.mp4, or wedding.mpeg (whichever is uploaded) -->
-<video id="song" loop playsinline preload="auto">
-  <source src="wedding.mp3" type="audio/mpeg">
-  <source src="wedding.mp4" type="video/mp4">
-  <source src="wedding.mpeg">
-</video>
+<audio id="song" src="wedding.mpeg" loop preload="auto"></audio>
 
 <main id="main">
   <!-- ========== SCREEN 2 : very small Ganesha (cream background like the AR reference) ========== -->
